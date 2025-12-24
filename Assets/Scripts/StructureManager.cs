@@ -18,7 +18,7 @@ public class StructureManager : MonoBehaviour
     
     public Vector3Int[][][] treeTypes;
 
-    public void loadTrees()
+    public void LoadTrees()
     {
         smallTreeStem = new Vector3Int[] { Vector3Int.zero, new Vector3Int(0, 1, 0), new Vector3Int(0, 2, 0), new Vector3Int(-1, 2, 1), new Vector3Int(0, 3, 0), new Vector3Int(1, 3, 1), new Vector3Int(0, 3, -1), new Vector3Int(-1, 4, 0) };
         smallTreeLeaves = new Vector3Int[] {
@@ -55,6 +55,6 @@ public class StructureManager : MonoBehaviour
     }
     public void Start()
     {
-        loadTrees();
+        LoadTrees();
     }
 }

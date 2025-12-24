@@ -4,22 +4,25 @@ using UnityEngine;
 
 public class PlayerScript : MonoBehaviour
 {
-    Rigidbody rb;
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private Transform cameraTransform;
     public Vector3 hvel;
     [SerializeField] float runSpeed = 50f;
     [SerializeField] float jumpHeight = 6f;
+    [SerializeField] float mouseSensitivity = 2f;
     private bool isGrounded;
+    private bool isLooking = true;
+    private float xRotation;
 
-    // Start is called before the first frame update
     void Start()
     {
-        rb = GetComponent<Rigidbody>();
-        
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        HandleMouseLook();
         RaycastHit hit;
         Vector3 downLil = 0.89f * Vector3.down;
 
@@ -115,5 +118,26 @@ public class PlayerScript : MonoBehaviour
         {
             isGrounded = false;
         }
+    }
+
+    void HandleMouseLook()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            isLooking = !isLooking;
+            Cursor.lockState = isLooking ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !isLooking;
+        }
+
+        if (!isLooking) return;
+
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+
+        cameraTransform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        transform.Rotate(Vector3.up * mouseX);
     }
 }

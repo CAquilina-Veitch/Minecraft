@@ -1,39 +1,27 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BlockManager : MonoBehaviour
+public class BlockManager : SingletonBehaviour<BlockManager>
 {
-    public Dictionary<string, int> blockList;
-
-    public Material[] blockMaterial;
-
-    // Start is called before the first frame update
-    void Start()
+    public ValuePairDictionary<BlockType, Material> blockDictionary = new();
+    public Material GetMaterial(BlockType blockType)
     {
-        blockList = new Dictionary<string, int>();
-        blockList.Add("grass", 0);
-        blockList.Add("dirt", 1);
-        blockList.Add("stone", 2);
-        blockList.Add("wood", 3);
-        blockList.Add("leaves", 4);
-        blockList.Add("water", 5);
-        blockList.Add("sand", 6);
-        blockList.Add("snow", 7);
-
-
-
+        blockDictionary.TryGetValue(blockType, out var material);
+        return material;
     }
+}
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    public Material BlockMaterial(string blockType)
-    {
-        blockList.TryGetValue(blockType, out var material);
-        return blockMaterial[material];
-    }
-    
+public enum BlockType
+{
+    Air = 0,
+    Grass = 1,
+    Dirt = 2,
+    Stone = 3,
+    Wood = 4,
+    Leaves = 5,
+    Water = 6,
+    Sand = 7,
+    Snow = 8,
 }

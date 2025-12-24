@@ -150,15 +150,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5ae36436b99c8247828c6937a83939b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  blockMaterial:
-  - {fileID: 2100000, guid: 41ab00eed1007c645997b760b64d91ce, type: 2}
-  - {fileID: 2100000, guid: 11e7113f575f08a4481e484df1a53555, type: 2}
-  - {fileID: 2100000, guid: 739e6f2f4cf84ba43af905ca39b10b65, type: 2}
-  - {fileID: 2100000, guid: 1b951ca4e9b05b749bad34f04fee4132, type: 2}
-  - {fileID: 2100000, guid: e04ed3cf9ad11ca4f9f9e81dd1eae4a3, type: 2}
-  - {fileID: 2100000, guid: b2aa5b42c0ddd9b4e9c6fafd19ba92db, type: 2}
-  - {fileID: 2100000, guid: adc8c88486cabd94883535284ef4d6b0, type: 2}
-  - {fileID: 2100000, guid: 67d87caeed594e546a9d2e3aff0f2203, type: 2}
+  blockDictionary:
+    pairList:
+    - Key: 0
+      Value: {fileID: 0}
+    - Key: 1
+      Value: {fileID: 2100000, guid: 41ab00eed1007c645997b760b64d91ce, type: 2}
+    - Key: 2
+      Value: {fileID: 2100000, guid: 11e7113f575f08a4481e484df1a53555, type: 2}
+    - Key: 3
+      Value: {fileID: 2100000, guid: 739e6f2f4cf84ba43af905ca39b10b65, type: 2}
+    - Key: 4
+      Value: {fileID: 2100000, guid: 1b951ca4e9b05b749bad34f04fee4132, type: 2}
+    - Key: 5
+      Value: {fileID: 2100000, guid: e04ed3cf9ad11ca4f9f9e81dd1eae4a3, type: 2}
+    - Key: 6
+      Value: {fileID: 2100000, guid: b2aa5b42c0ddd9b4e9c6fafd19ba92db, type: 2}
+    - Key: 7
+      Value: {fileID: 2100000, guid: adc8c88486cabd94883535284ef4d6b0, type: 2}
+    - Key: 8
+      Value: {fileID: 2100000, guid: 67d87caeed594e546a9d2e3aff0f2203, type: 2}
 --- !u!114 &346413061
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,8 +182,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa62243ea0efa244eac41344695c4d91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BlockObject: {fileID: 4776095322201160353, guid: 01abd48344ec995479d2816bb1c56d44, type: 3}
-  chunkManagerObject: {fileID: 5291687442532662586, guid: c898392697691d747b063f47c10f9e96, type: 3}
+  structures: {fileID: 346413063}
+  blockPrefab: {fileID: 4985620370136967116, guid: 01abd48344ec995479d2816bb1c56d44, type: 3}
+  chunkControllerPrefab: {fileID: -6454075911744276391, guid: c898392697691d747b063f47c10f9e96, type: 3}
   Seed:
   - 0
   - 0
@@ -197,7 +209,6 @@ MonoBehaviour:
   currentChunkCoord: {x: 0, y: 0}
   currentInChunkCoord: {x: 0, y: 0, z: 0}
   renderDistance: 5
-  currentLoadedChunks: []
 --- !u!4 &346413062
 Transform:
   m_ObjectHideFlags: 0
@@ -552,9 +563,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322a6f69fb213b94fb325a75a4b5e32b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rb: {fileID: 1259066524}
+  cameraTransform: {fileID: 963194228}
   hvel: {x: 0, y: 0, z: 0}
   runSpeed: 50
   jumpHeight: 6
+  mouseSensitivity: 2
 --- !u!54 &1259066524
 Rigidbody:
   m_ObjectHideFlags: 0
