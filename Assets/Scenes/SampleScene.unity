@@ -183,8 +183,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   structures: {fileID: 346413063}
-  blockPrefab: {fileID: 4985620370136967116, guid: 01abd48344ec995479d2816bb1c56d44, type: 3}
-  chunkControllerPrefab: {fileID: -6454075911744276391, guid: c898392697691d747b063f47c10f9e96, type: 3}
+  chunkPrefab: {fileID: 460545422402816024, guid: 824e1bfa052da6e4c8d5a4fba44a2be1, type: 3}
+  chunkMaterial: {fileID: 2100000, guid: a2cb679c91b7b6d449f8b3d84e481b41, type: 2}
   Seed:
   - 0
   - 0
@@ -207,8 +207,9 @@ MonoBehaviour:
   mountainYScaling: 200
   player: {fileID: 1259066518}
   currentChunkCoord: {x: 0, y: 0}
-  currentInChunkCoord: {x: 0, y: 0, z: 0}
   renderDistance: 5
+  unloadDistance: 9
+  chunksPerFrame: 1
 --- !u!4 &346413062
 Transform:
   m_ObjectHideFlags: 0
@@ -568,7 +569,10 @@ MonoBehaviour:
   hvel: {x: 0, y: 0, z: 0}
   runSpeed: 50
   jumpHeight: 6
+  flySpeed: 10
   mouseSensitivity: 2
+  hasSpawned: 0
+  doubleTapTime: 0.3
 --- !u!54 &1259066524
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -578,8 +582,8 @@ Rigidbody:
   m_GameObject: {fileID: 1259066518}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 1
-  m_AngularDamping: 1000
+  m_LinearDamping: 0
+  m_AngularDamping: 0.5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -591,7 +595,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112

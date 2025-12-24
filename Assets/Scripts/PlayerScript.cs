@@ -9,10 +9,17 @@ public class PlayerScript : MonoBehaviour
     public Vector3 hvel;
     [SerializeField] float runSpeed = 50f;
     [SerializeField] float jumpHeight = 6f;
+    [SerializeField] float flySpeed = 10f;
     [SerializeField] float mouseSensitivity = 2f;
     private bool isGrounded;
     private bool isLooking = true;
     private float xRotation;
+    public bool hasSpawned;
+
+    // Flying
+    private bool isFlying;
+    private float lastSpaceTime;
+    [SerializeField] float doubleTapTime = 0.3f;
 
     void Start()
     {
@@ -42,7 +49,29 @@ public class PlayerScript : MonoBehaviour
         {
             hvel = transform.right * runSpeed * Time.deltaTime;
         }
-        if (Input.GetKey(KeyCode.Space)&& isGrounded)
+
+        // Double-tap space to toggle fly mode
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (Time.time - lastSpaceTime < doubleTapTime)
+            {
+                isFlying = !isFlying;
+                rb.useGravity = !isFlying;
+                if (isFlying)
+                    rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
+            }
+            lastSpaceTime = Time.time;
+        }
+
+        // Flying or jumping
+        if (isFlying)
+        {
+            if (Input.GetKey(KeyCode.Space))
+                hvel.y = flySpeed * Time.deltaTime;
+            else if (Input.GetKey(KeyCode.LeftShift))
+                hvel.y = -flySpeed * Time.deltaTime;
+        }
+        else if (Input.GetKey(KeyCode.Space) && isGrounded)
         {
             hvel.y = jumpHeight;
         }
@@ -97,12 +126,11 @@ public class PlayerScript : MonoBehaviour
 
     public void spawnPlayer()
     {
-        Vector3 spawnPosition = new Vector3(Random.Range(0, 16),100, Random.Range(0, 16));
-        RaycastHit hit;
-        if (Physics.Raycast(spawnPosition, Vector3.down, out hit, Mathf.Infinity))
+        Vector3 spawnPosition = new Vector3(Random.Range(0, 16), 100, Random.Range(0, 16));
+        if (Physics.Raycast(spawnPosition, Vector3.down, out var hit, Mathf.Infinity))
         {
-            //Debug.DrawRay(spawnPosition, Vector3.down * hit.distance, Color.red,30);
             transform.position = hit.point + Vector3.up;
+            hasSpawned = true;
         }
     }
     private void OnCollisionStay(Collision collision)
